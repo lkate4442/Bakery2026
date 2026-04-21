@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bakery Reservation Prototype</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="preview-shell">
+      <div class="preview-label">Bakery mobile prototype</div>
+      <div class="phone-shell">
+        <div class="phone-stage" id="phone-stage">
+        <div class="phone-screen" id="phone-screen">
+          <header class="app-header">
+            <div class="status-bar" aria-hidden="true">
+              <span class="status-bar__time">9:41</span>
+              <div class="status-bar__icons">
+                <span class="status-dot status-dot--cell"></span>
+                <span class="status-dot status-dot--wifi"></span>
+                <span class="status-battery"></span>
+              </div>
+            </div>
+
+            <div class="browser-bar" aria-label="browser chrome">
+              <span class="browser-bar__aa">AA</span>
+              <span class="browser-bar__address">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M8 11V8.6C8 6.06 9.9 4 12.26 4c2.35 0 4.25 2.06 4.25 4.6V11"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="1.8"
+                  />
+                  <rect
+                    x="6.4"
+                    y="10"
+                    width="11.2"
+                    height="10"
+                    rx="2"
+                    fill="currentColor"
+                  />
+                </svg>
+                bakery.com.hk
+              </span>
+              <button class="browser-bar__refresh" type="button" aria-label="Refresh">
+                <svg viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M19 9V4m0 0h-5m5 0-3.2 3.2A8.2 8.2 0 1 0 19.2 15"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                  />
+                </svg>
+              </button>
+            </div>
+
+            <div class="site-bar">
+              <div class="site-mark" aria-label="Bakery">
+                <img src="assets/logo-bread.png" alt="Bakery logo" />
+              </div>
+
+              <button class="menu-toggle" id="menu-toggle" type="button" aria-label="Open menu">
+                <span></span>
+                <span></span>
+                <span></span>
+              </button>
+            </div>
+          </header>
+
+          <main class="app-main">
+            <section class="screen screen--landing is-active" data-screen="landing">
+              <div class="hero hero--hands"></div>
+              <div class="landing-copy" id="landing-copy">
+                <p class="eyebrow">Since 2015</p>
+                <h1>Baked with heart<br />Shared with warmth</h1>
+                <p class="support-copy">
+                  Handcrafted daily with natural ingredients<br />
+                  Reserve your fresh baked goods
+                </p>
+                <button class="button button--primary button--wide" id="secure-order" type="button">
+                  Secure Your order
+                </button>
+              </div>
+            </section>
+
+            <section class="screen screen--menu" data-screen="menu" hidden>
+              <nav class="menu-list" aria-label="Main menu">
+                <button class="menu-row" data-menu-target="pickup" type="button">
+                  <span>Pickup Order</span>
+                  <span class="menu-row__arrow">→</span>
+                </button>
+                <button class="menu-row" data-menu-target="products" type="button">
+                  <span>All Products</span>
+                  <span class="menu-row__arrow">→</span>
+                </button>
+                <button class="menu-row menu-row--disabled" type="button" disabled>
+                  <span>Cake of the Month</span>
+                  <span class="menu-row__arrow">→</span>
+                </button>
+                <button class="menu-row menu-row--disabled" type="button" disabled>
+                  <span>Connect Now</span>
+                  <span class="menu-row__arrow">→</span>
+                </button>
+              </nav>
+              <button class="button button--primary button--wide button--ghosted" type="button" disabled>
+                Secure Your order
+              </button>
+            </section>
+
+            <section class="screen screen--products" data-screen="products" hidden>
+              <div class="section-heading">
+                <p class="eyebrow">All Products</p>
+                <h2>Our Signature Bakes</h2>
+              </div>
+
+              <div class="chip-row" id="category-row" role="tablist" aria-label="Categories">
+                <button class="chip is-active" data-category="all" type="button">All</button>
+                <button class="chip" data-category="bread" type="button">Bread</button>
+                <button class="chip" data-category="cakes" type="button">Cakes</button>
+                <button class="chip" data-category="gifts" type="button">Gifts</button>
+              </div>
+
+              <div class="product-grid" id="product-grid"></div>
+            </section>
+
+            <section class="screen screen--step" data-screen="step-one" hidden>
+              <div class="section-heading section-heading--steps">
+                <p class="eyebrow">Step One</p>
+                <h2>Select Collection Date</h2>
+              </div>
+
+              <div class="progress progress--one">
+                <div class="progress-step progress-step--active">
+                  <span>1</span>
+                  <small>DATE</small>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step">
+                  <span>2</span>
+                  <small>SELECT</small>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step">
+                  <span>3</span>
+                  <small>CONFIRM</small>
+                </div>
+              </div>
+
+              <div class="calendar-card">
+                <div class="calendar-head">
+                  <button class="icon-button" type="button" aria-label="Previous month">‹</button>
+                  <h3>April 2026</h3>
+                  <button class="icon-button" type="button" aria-label="Next month">›</button>
+                </div>
+
+                <div class="calendar-weekdays">
+                  <span>M</span>
+                  <span>T</span>
+                  <span>W</span>
+                  <span>T</span>
+                  <span>F</span>
+                  <span>S</span>
+                  <span>S</span>
+                </div>
+
+                <div class="calendar-grid" id="calendar-grid"></div>
+
+                <div class="calendar-legend">
+                  <span><i class="legend-box legend-box--today"></i>Today</span>
+                  <span><i class="legend-box legend-box--available"></i>Available</span>
+                  <span><i class="legend-box legend-box--unavailable"></i>Unavailable</span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="collection-time-trigger">TIME</label>
+                <div class="custom-select" id="collection-time">
+                  <button
+                    class="custom-select__trigger"
+                    id="collection-time-trigger"
+                    type="button"
+                    aria-expanded="false"
+                    aria-haspopup="listbox"
+                    aria-controls="collection-time-menu"
+                  >
+                    <span class="custom-select__value" id="collection-time-value">Select Time</span>
+                  </button>
+                  <div class="custom-select__menu" id="collection-time-menu" role="listbox" hidden>
+                    <button class="custom-select__option" type="button" data-value="11:00 AM">11:00 AM</button>
+                    <button class="custom-select__option" type="button" data-value="1:00 PM">1:00 PM</button>
+                    <button class="custom-select__option" type="button" data-value="3:00 PM">3:00 PM</button>
+                  </div>
+                </div>
+              </div>
+
+              <button class="button button--primary button--next" id="step-one-next" type="button" disabled>
+                <span>Next Step</span>
+                <span class="button__arrow">→</span>
+              </button>
+            </section>
+
+            <section class="screen screen--step" data-screen="step-two" hidden>
+              <div class="section-heading section-heading--steps">
+                <p class="eyebrow">Step Two</p>
+                <h2>Select Your Items</h2>
+              </div>
+
+              <div class="progress progress--two">
+                <div class="progress-step progress-step--done">
+                  <span>✓</span>
+                  <small>DATE</small>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step progress-step--active">
+                  <span>2</span>
+                  <small>SELECT</small>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step">
+                  <span>3</span>
+                  <small>CONFIRM</small>
+                </div>
+              </div>
+
+              <div class="item-list" id="item-list"></div>
+
+              <div class="summary-card" id="selection-summary">
+                <div class="summary-card__line">
+                  <span class="summary-card__label" id="summary-item-name">No item selected</span>
+                  <span class="summary-card__value" id="summary-item-price">HK$0</span>
+                </div>
+                <div class="summary-card__divider"></div>
+                <div class="summary-card__line summary-card__line--total">
+                  <span>Total</span>
+                  <span id="summary-total">HK$0</span>
+                </div>
+              </div>
+
+              <button class="button button--primary button--next" id="step-two-next" type="button" disabled>
+                <span>Continue</span>
+                <span class="button__arrow">→</span>
+              </button>
+            </section>
+
+            <section class="screen screen--step screen--confirm" data-screen="step-three" hidden>
+              <div class="section-heading section-heading--steps">
+                <p class="eyebrow">Step Three</p>
+                <h2>Confirm Your Order</h2>
+              </div>
+
+              <div class="progress progress--three">
+                <div class="progress-step progress-step--done">
+                  <span>✓</span>
+                  <small>DATE</small>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step progress-step--done">
+                  <span>✓</span>
+                  <small>SELECT</small>
+                </div>
+                <div class="progress-line"></div>
+                <div class="progress-step progress-step--active">
+                  <span>3</span>
+                  <small>CONFIRM</small>
+                </div>
+              </div>
+
+              <div class="reservation-card">
+                <p class="block-label">YOUR RESERVATION</p>
+                <div class="reservation-card__item">
+                  <div class="reservation-thumb" id="reservation-thumb" aria-hidden="true"></div>
+                  <div class="reservation-card__meta">
+                    <strong id="reservation-name">Butter Croissant</strong>
+                    <span>Total</span>
+                  </div>
+                  <div class="reservation-card__price">
+                    <span id="reservation-price">HK$38</span>
+                    <strong id="reservation-total">HK$38</strong>
+                  </div>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label">DATE &amp; TIME</label>
+                <div class="info-box">
+                  <span id="confirm-date">April 22, 2026</span>
+                  <span id="confirm-time">11:00 AM</span>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="customer-name">YOUR DETAILS</label>
+                <input
+                  class="text-input"
+                  id="customer-name"
+                  type="text"
+                  placeholder="Full Name"
+                  autocomplete="name"
+                />
+              </div>
+
+              <div class="field-group field-group--tight">
+                <input
+                  class="text-input"
+                  id="customer-phone"
+                  type="tel"
+                  placeholder="Whatsapp / Mobile (+852)"
+                  autocomplete="tel"
+                />
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="payment-method-trigger">PAYMENT METHOD</label>
+                <div class="custom-select" id="payment-method">
+                  <button
+                    class="custom-select__trigger"
+                    id="payment-method-trigger"
+                    type="button"
+                    aria-expanded="false"
+                    aria-haspopup="listbox"
+                    aria-controls="payment-method-menu"
+                  >
+                    <span class="custom-select__value custom-select__value--placeholder" id="payment-method-value">
+                      Select Method
+                    </span>
+                  </button>
+                  <div class="custom-select__menu" id="payment-method-menu" role="listbox" hidden>
+                    <button class="custom-select__option" type="button" data-value="Apply Pay">Apply Pay</button>
+                    <button class="custom-select__option" type="button" data-value="Visa">Visa</button>
+                    <button class="custom-select__option" type="button" data-value="Mastercard">Mastercard</button>
+                  </div>
+                </div>
+              </div>
+
+              <button class="button button--primary button--next" id="pay-button" type="button" disabled>
+                <span>Pay</span>
+                <span class="button__arrow">→</span>
+              </button>
+
+              <button class="link-button" id="back-to-step-two" type="button">Back</button>
+            </section>
+
+            <section class="screen screen--loading" data-screen="loading" hidden>
+              <div class="loading-wrap">
+                <div class="spinner" aria-label="Loading"></div>
+              </div>
+            </section>
+
+            <section class="screen screen--confirmed" data-screen="confirmed" hidden>
+              <div class="hero hero--confirmed"></div>
+              <div class="confirmed-copy">
+                <h2>Reservation Confirmed</h2>
+                <div class="confirmation-card">
+                  <div class="confirmation-card__block">
+                    <p class="field-label">ORDER</p>
+                    <div class="confirmation-order">
+                      <div class="reservation-thumb" id="confirmed-thumb" aria-hidden="true"></div>
+                      <span id="confirmed-item">Butter Croissant</span>
+                      <strong id="confirmed-price">HK$38</strong>
+                    </div>
+                  </div>
+
+                  <div class="confirmation-card__block">
+                    <p class="field-label">COLLECTION DATE</p>
+                    <p id="confirmed-date-time">April 22, 2026&nbsp;&nbsp;11:00 AM</p>
+                  </div>
+
+                  <div class="summary-card__divider"></div>
+
+                  <div class="confirmation-card__footer">
+                    <div>
+                      <p class="field-label">TOTAL PAID</p>
+                    </div>
+                    <strong id="confirmed-total">HK$38</strong>
+                  </div>
+                </div>
+                <button class="link-button" id="back-to-step-three" type="button">Back</button>
+              </div>
+            </section>
+          </main>
+        </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
